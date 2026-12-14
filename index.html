@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Shopping for Women, Men, Kids Fashion &amp; Lifestyle - Myntra</title>
+
+  <style>
+    /* ===== 1. BASIC SETUP ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #282c3f;
+      background-color: #ffffff;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* Keeps content centered on big screens */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== 2. HEADER (Flexbox) ===== */
+    header {
+      background-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(149, 149, 149, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: bold;
+      font-style: italic;
+      color: #ff3f6c;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 6px;
+    }
+
+    nav a {
+      display: block;
+      padding: 30px 12px 26px;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+      border-bottom: 4px solid transparent;
+      transition: border-color 0.3s;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      border-bottom-color: #ff3f6c;
+    }
+
+    nav a:active {
+      color: #ff3f6c;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 420px;
+      background-color: #f5f5f6;
+      border-radius: 4px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #696e79;
+    }
+
+    .search-box:hover {
+      background-color: #ececed;
+    }
+
+    .user-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    .user-links a {
+      font-size: 12px;
+      font-weight: bold;
+      text-align: center;
+      transition: color 0.3s;
+    }
+
+    .user-links a:hover {
+      color: #ff3f6c;
+    }
+
+    .user-links span {
+      display: block;
+      font-size: 18px;
+    }
+
+    /* ===== 3. HERO BANNER ===== */
+    .hero {
+      margin-top: 20px;
+    }
+
+    .hero img {
+      height: 380px;
+      object-fit: cover;
+      background-color: #fde2e8;
+    }
+
+    /* ===== 4. SECTION TITLES ===== */
+    .section {
+      margin-top: 50px;
+    }
+
+    .section h2 {
+      font-size: 28px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 25px;
+      color: #3e4152;
+    }
+
+    /* ===== 5. CARD GRIDS (CSS Grid) ===== */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 15px;
+    }
+
+    /* Deal cards */
+    .deal-card {
+      display: block;
+      text-align: center;
+      background-color: #ffffff;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .deal-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .deal-card:active {
+      transform: translateY(0);
+    }
+
+    .deal-card img {
+      height: 280px;
+      object-fit: cover;
+      background-color: #f5f5f6;
+    }
+
+    .deal-card h3 {
+      margin-top: 12px;
+      font-size: 16px;
+    }
+
+    .deal-card p {
+      font-size: 18px;
+      font-weight: bold;
+      color: #ff3f6c;
+      margin: 6px 0;
+    }
+
+    .deal-card span {
+      display: block;
+      font-size: 14px;
+      color: #696e79;
+      padding-bottom: 14px;
+    }
+
+    /* Small image tiles (brands and categories) */
+    .tile {
+      display: block;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .tile:hover {
+      transform: scale(1.05);
+    }
+
+    .tile img {
+      height: 200px;
+      object-fit: cover;
+      background-color: #f5f5f6;
+    }
+
+    .tile p {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* ===== 6. PROMO STRIP ===== */
+    .promo {
+      margin-top: 50px;
+      background-color: #fff0f3;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .promo h2 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .promo p {
+      max-width: 600px;
+      margin: 0 auto 20px;
+      color: #696e79;
+      line-height: 1.5;
+    }
+
+    .button {
+      display: inline-block;
+      background-color: #ff3f6c;
+      color: #ffffff;
+      padding: 12px 30px;
+      font-weight: bold;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+
+    .button:hover,
+    .button:focus {
+      background-color: #e0275a;
+    }
+
+    .button:active {
+      background-color: #b81c47;
+    }
+
+    /* ===== 7. FOOTER ===== */
+    footer {
+      margin-top: 60px;
+      background-color: #fafbfc;
+      border-top: 1px solid #eaeaec;
+      padding: 40px 0 20px;
+    }
+
+    .footer-columns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+
+    footer h4 {
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+    }
+
+    footer li {
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: #696e79;
+    }
+
+    footer li a:hover {
+      color: #ff3f6c;
+    }
+
+    .copyright {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 13px;
+      color: #696e79;
+    }
+
+    /* ===== 8. RESPONSIVE (Media Queries) ===== */
+    /* Tablet */
+    @media (max-width: 900px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-6 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .header-box {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px 0;
+      }
+
+      .search-box {
+        order: 3;
+        flex-basis: 100%;
+        max-width: none;
+      }
+
+      nav a {
+        padding: 10px 8px;
+      }
+
+      .footer-columns {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .hero img {
+        height: 200px;
+      }
+
+      .section h2 {
+        font-size: 20px;
+      }
+
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-6 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      nav ul {
+        gap: 0;
+      }
+
+      nav a {
+        font-size: 12px;
+        padding: 8px 5px;
+      }
+
+      .user-links {
+        gap: 12px;
+      }
+
+      .footer-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container header-box">
+      <a href="#" class="logo">Myntra</a>
+
+      <nav>
+        <ul>
+          <li><a href="#men">MEN</a></li>
+          <li><a href="#women">WOMEN</a></li>
+          <li><a href="#kids">KIDS</a></li>
+          <li><a href="#home">HOME</a></li>
+          <li><a href="#beauty">BEAUTY</a></li>
+          <li><a href="#studio">STUDIO</a></li>
+        </ul>
+      </nav>
+
+      <div class="search-box">🔍 Search for products, brands and more</div>
+
+      <div class="user-links">
+        <a href="#profile"><span>👤</span>Profile</a>
+        <a href="#wishlist"><span>♡</span>Wishlist</a>
+        <a href="#bag"><span>👜</span>Bag</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== HERO BANNER ===== -->
+    <section class="hero">
+      <a href="#women">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&q=80" alt="End of Reason Sale banner">
+      </a>
+    </section>
+
+    <!-- ===== DEAL OF THE DAY ===== -->
+    <section class="section" id="women">
+      <h2>Deal of the Day</h2>
+      <div class="grid-4">
+        <a href="#" class="deal-card">
+          <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=500&q=80" alt="Women fashion">
+          <h3>Roadster</h3>
+          <p>40-70% OFF</p>
+          <span>Shop Now</span>
+        </a>
+        <a href="#" class="deal-card">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=80" alt="T-shirts">
+          <h3>HRX by Hrithik</h3>
+          <p>MIN 50% OFF</p>
+          <span>Shop Now</span>
+        </a>
+        <a href="#" class="deal-card">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80" alt="Sports shoes">
+          <h3>Puma</h3>
+          <p>UP TO 60% OFF</p>
+          <span>Shop Now</span>
+        </a>
+        <a href="#" class="deal-card">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80" alt="Ethnic wear">
+          <h3>Libas</h3>
+          <p>UP TO 70% OFF</p>
+          <span>Shop Now</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== BIGGEST DEALS ON TOP BRANDS ===== -->
+    <section class="section" id="men">
+      <h2>Biggest Deals on Top Brands</h2>
+      <div class="grid-6">
+        <a href="#" class="tile">
+          <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=300&q=80" alt="Shirts">
+          <p>Shirts</p>
+        </a>
+        <a href="#" class="tile">
+          <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=300&q=80" alt="Sneakers">
+          <p>Sneakers</p>
+        </a>
+        <a href="#" class="tile">
+          <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=300&q=80" alt="T-shirts">
+          <p>T-Shirts</p>
+        </a>
+        <a href="#" class="tile">
+          <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=300&q=80" alt="Tops">
+          <p>Tops</p>
+        </a>
+        <a href="#" class="tile">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=300&q=80" alt="Jackets">
+          <p>Jackets</p>
+        </a>
+        <a href="#" class="tile">
+          <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=300&q=80" alt="Dresses">
+          <p>Dresses</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== SHOP BY CATEGORY ===== -->
+    <section class="section" id="kids">
+      <h2>Shop by Category</h2>
+      <div class="grid-6">
+        <a href="#" class="tile">
+          <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=300&q=80" alt="Men">
+          <p>Men</p>
+        </a>
+        <a href="#" class="tile">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&q=80" alt="Women">
+          <p>Women</p>
+        </a>
+        <a href="#" class="tile">
+          <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=300&q=80" alt="Kids">
+          <p>Kids</p>
+        </a>
+        <a href="#" class="tile">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=300&q=80" alt="Home">
+          <p>Home &amp; Living</p>
+        </a>
+        <a href="#" class="tile">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=80" alt="Footwear">
+          <p>Footwear</p>
+        </a>
+        <a href="#" class="tile">
+          <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=300&q=80" alt="Beauty">
+          <p>Beauty</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PROMO STRIP ===== -->
+  <section class="promo" id="studio">
+    <h2>Myntra Insider</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    <a href="#" class="button">Join Now</a>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="home">
+    <div class="container">
+      <div class="footer-columns">
+        <div>
+          <h4>ONLINE SHOPPING</h4>
+          <ul>
+            <li><a href="#">Men</a></li>
+            <li><a href="#">Women</a></li>
+            <li><a href="#">Kids</a></li>
+            <li><a href="#">Home &amp; Living</a></li>
+            <li><a href="#">Beauty</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>USEFUL LINKS</h4>
+          <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">T&amp;C</a></li>
+            <li><a href="#">Track Orders</a></li>
+            <li><a href="#">Shipping</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>CUSTOMER POLICIES</h4>
+          <ul>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 id="beauty">EXPERIENCE MYNTRA APP</h4>
+          <ul>
+            <li><a href="#">Google Play</a></li>
+            <li><a href="#">App Store</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright">© 2026 www.myntra.com. All rights reserved. (Practice replica for learning.)</p>
+    </div>
+  </footer>
+
+</body>
+</html>
