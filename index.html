@@ -6,7 +6,7 @@
   <title>Online Shopping for Women, Men, Kids Fashion &amp; Lifestyle - Myntra</title>
 
   <style>
-    /* ===== 1. BASIC SETUP ===== */
+    
     * {
       box-sizing: border-box;
       margin: 0;
@@ -33,14 +33,12 @@
       list-style: none;
     }
 
-    /* Keeps content centered on big screens */
     .container {
       max-width: 1200px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* ===== 2. HEADER (Flexbox) ===== */
     header {
       background-color: #ffffff;
       box-shadow: 0 4px 12px rgba(149, 149, 149, 0.2);
@@ -123,7 +121,6 @@
       font-size: 18px;
     }
 
-    /* ===== 3. HERO BANNER ===== */
     .hero {
       margin-top: 20px;
     }
@@ -134,7 +131,6 @@
       background-color: #fde2e8;
     }
 
-    /* ===== 4. SECTION TITLES ===== */
     .section {
       margin-top: 50px;
     }
@@ -148,7 +144,6 @@
       color: #3e4152;
     }
 
-    /* ===== 5. CARD GRIDS (CSS Grid) ===== */
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -161,7 +156,6 @@
       gap: 15px;
     }
 
-    /* Deal cards */
     .deal-card {
       display: block;
       text-align: center;
@@ -204,7 +198,6 @@
       padding-bottom: 14px;
     }
 
-    /* Small image tiles (brands and categories) */
     .tile {
       display: block;
       text-align: center;
@@ -227,7 +220,6 @@
       font-weight: bold;
     }
 
-    /* ===== 6. PROMO STRIP ===== */
     .promo {
       margin-top: 50px;
       background-color: #fff0f3;
@@ -266,7 +258,6 @@
       background-color: #b81c47;
     }
 
-    /* ===== 7. FOOTER ===== */
     footer {
       margin-top: 60px;
       background-color: #fafbfc;
@@ -303,8 +294,6 @@
       color: #696e79;
     }
 
-    /* ===== 8. RESPONSIVE (Media Queries) ===== */
-    /* Tablet */
     @media (max-width: 900px) {
       .grid-4 {
         grid-template-columns: repeat(2, 1fr);
@@ -335,7 +324,6 @@
       }
     }
 
-    /* Mobile */
     @media (max-width: 600px) {
       .hero img {
         height: 200px;
@@ -375,7 +363,6 @@
 
 <body>
 
-  <!-- ===== HEADER ===== -->
   <header>
     <div class="container header-box">
       <a href="#" class="logo">Myntra</a>
@@ -403,14 +390,12 @@
 
   <main class="container">
 
-    <!-- ===== HERO BANNER ===== -->
     <section class="hero">
       <a href="#women">
         <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&q=80" alt="End of Reason Sale banner">
       </a>
     </section>
 
-    <!-- ===== DEAL OF THE DAY ===== -->
     <section class="section" id="women">
       <h2>Deal of the Day</h2>
       <div class="grid-4">
@@ -441,7 +426,6 @@
       </div>
     </section>
 
-    <!-- ===== BIGGEST DEALS ON TOP BRANDS ===== -->
     <section class="section" id="men">
       <h2>Biggest Deals on Top Brands</h2>
       <div class="grid-6">
@@ -472,7 +456,6 @@
       </div>
     </section>
 
-    <!-- ===== SHOP BY CATEGORY ===== -->
     <section class="section" id="kids">
       <h2>Shop by Category</h2>
       <div class="grid-6">
@@ -504,14 +487,12 @@
     </section>
   </main>
 
-  <!-- ===== PROMO STRIP ===== -->
   <section class="promo" id="studio">
     <h2>Myntra Insider</h2>
     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
     <a href="#" class="button">Join Now</a>
   </section>
-
-  <!-- ===== FOOTER ===== -->
+  
   <footer id="home">
     <div class="container">
       <div class="footer-columns">
